@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frontend Rush</title>
+</head>
+<body>
+
+    <h2>Q5 – Frontend Rush: Avoiding Callback Hell</h2>
+
+    <script>
+
+        // Using Nested Callbacks (Callback Hell)
+
+        console.log("Callback Hell:");
+
+        setTimeout(() => {
+            console.log("Design completed");
+
+            setTimeout(() => {
+                console.log("Build completed");
+
+                setTimeout(() => {
+                    console.log("Testing completed");
+
+                    setTimeout(() => {
+                        console.log("Deployment completed");
+
+                        setTimeout(() => {
+                            console.log("Celebration time!");
+                        }, 1000);
+
+                    }, 1000);
+
+                }, 1000);
+
+            }, 1000);
+
+        }, 1000);
+
+
+        // Using Async/Await
+
+        function delay() {
+            return new Promise((resolve) => {
+                setTimeout(resolve, 1000);
+            });
+        }
+
+        async function buildPipeline() {
+            console.log("Async/Await:");
+
+            await delay();
+            console.log("Design completed");
+
+            await delay();
+            console.log("Build completed");
+
+            await delay();
+            console.log("Testing completed");
+
+            await delay();
+            console.log("Deployment completed");
+
+            await delay();
+            console.log("Celebration time!");
+        }
+
+        buildPipeline();
+
+        // Async/Await improves readability because it makes
+        // asynchronous code look like synchronous code.
+        // It avoids deeply nested callbacks and makes code
+        // easier to understand, maintain and debug.
+
+    </script>
+
+</body>
+</html>

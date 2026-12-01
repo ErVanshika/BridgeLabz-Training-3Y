@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DevOps Delay</title>
+</head>
+<body>
+
+    <h2>Q4 – DevOps Delay: Async Timeout Race</h2>
+
+    <script>
+        function serverA() {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    if (Math.random() < 0.5) {
+                        reject("Server A failed!");
+                    } else {
+                        resolve("Server A completed deployment");
+                    }
+                }, 2000);
+            });
+        }
+
+        function serverB() {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    if (Math.random() < 0.5) {
+                        reject("Server B failed!");
+                    } else {
+                        resolve("Server B completed deployment");
+                    }
+                }, 3000);
+            });
+        }
+
+        Promise.all([serverA(), serverB()])
+            .then(() => {
+                console.log("Deployment completed for all servers");
+            })
+            .catch((error) => {
+                console.log("Deployment Error:", error);
+            });
+
+        Promise.race([serverA(), serverB()])
+            .then((response) => {
+                console.log("Fastest response:", response);
+            })
+            .catch((error) => {
+                console.log("Race Error:", error);
+            });
+    </script>
+
+</body>
+</html>

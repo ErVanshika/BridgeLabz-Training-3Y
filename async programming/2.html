@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q2 - Micro vs Macro Challenge</title>
+</head>
+<body>
+
+    <h2>Q2 – Task Scheduler: Micro vs Macro Challenge</h2>
+
+    <script>
+
+        console.log("Start");
+
+        // Macrotask using setTimeout
+        setTimeout(function() {
+            console.log("setTimeout - Macrotask");
+        }, 0);
+
+        // Microtask using Promise
+        Promise.resolve().then(function() {
+            console.log("Promise - Microtask");
+        });
+
+        // Synchronous log
+        console.log("Synchronous Task");
+
+        console.log("End");
+
+        // Explanation:
+        // 1. Synchronous code executes first.
+        // 2. After synchronous code finishes, JavaScript executes microtasks.
+        // 3. Then JavaScript executes macrotasks like setTimeout.
+        // 4. Therefore, Promise.then() runs before setTimeout().
+
+    </script>
+
+</body>
+</html>
