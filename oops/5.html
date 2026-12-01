@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ride Sharing Application</title>
+</head>
+<body>
+
+    <h2>Ride Sharing Application</h2>
+    <div id="result"></div>
+
+    <script>
+
+        // User Class
+        class User {
+            constructor(name, rating) {
+                this.name = name;
+                this.rating = rating;
+            }
+        }
+
+        // Driver Class inherits User
+        class Driver extends User {
+            constructor(name, rating, vehicle, vehicleNumber) {
+                super(name, rating);
+                this.vehicle = vehicle;
+                this.vehicleNumber = vehicleNumber;
+            }
+        }
+
+        // Trip Class
+        class Trip {
+            constructor(fromLocation, toLocation, distance) {
+                this.fromLocation = fromLocation;
+                this.toLocation = toLocation;
+                this.distance = distance;
+            }
+
+            calculateFare() {
+                if (this.distance === undefined || this.distance === null || this.distance < 0) {
+                    throw new Error("Invalid distance! Distance must be a positive number.");
+                }
+
+                let farePerKm = 12;
+                return this.distance * farePerKm;
+            }
+        }
+
+        // Creating Objects
+        let driver1 = new Driver("Rahul", 4.8, "Car", "UP80AB1234");
+
+        let trip1 = new Trip("Agra", "Mathura", 60);
+
+        let output = "";
+
+        try {
+            let fare = trip1.calculateFare();
+
+            output = "Driver Name: " + driver1.name +
+                     "<br>Driver Rating: " + driver1.rating +
+                     "<br>Vehicle: " + driver1.vehicle +
+                     "<br>Vehicle Number: " + driver1.vehicleNumber +
+                     "<br>From: " + trip1.fromLocation +
+                     "<br>To: " + trip1.toLocation +
+                     "<br>Distance: " + trip1.distance + " km" +
+                     "<br>Total Fare: Rs. " + fare;
+        }
+        catch (error) {
+            output = "Error: " + error.message;
+        }
+
+        document.getElementById("result").innerHTML = output;
+
+    </script>
+
+</body>
+</html>

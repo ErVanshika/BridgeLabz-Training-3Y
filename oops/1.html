@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Processing</title>
+</head>
+<body>
+
+    <h2>Student Result Processing</h2>
+    <div id="result"></div>
+
+    <script>
+        class Student {
+            constructor(name, marks) {
+                this.name = name;
+                this.marks = marks;
+            }
+
+            calculateAverage() {
+                let total = this.marks.reduce((sum, mark) => sum + mark, 0);
+                return total / this.marks.length;
+            }
+
+            getGrade() {
+                let average = this.calculateAverage();
+
+                if (average >= 90) {
+                    return "A";
+                } 
+                else if (average >= 75) {
+                    return "B";
+                } 
+                else if (average >= 50) {
+                    return "C";
+                } 
+                else {
+                    return "F";
+                }
+            }
+
+            displayResult() {
+                return "Name: " + this.name +
+                    "<br>Marks: " + this.marks.join(", ") +
+                    "<br>Average: " + this.calculateAverage().toFixed(2) +
+                    "<br>Grade: " + this.getGrade() +
+                    "<br><br>";
+            }
+        }
+
+        let student1 = new Student("Rahul", [90, 85, 95, 88]);
+        let student2 = new Student("Priya", [80, 75, 85, 70]);
+        let student3 = new Student("Aman", [40, 45, 35, 50]);
+
+        document.getElementById("result").innerHTML =
+            student1.displayResult() +
+            student2.displayResult() +
+            student3.displayResult();
+    </script>
+
+</body>
+</html>

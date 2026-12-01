@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Inheritance</title>
+</head>
+<body>
+
+    <h2>Employee Inheritance</h2>
+    <div id="result"></div>
+
+    <script>
+
+        // Parent Class
+        class Employee {
+            constructor(name, department) {
+                this.name = name;
+                this.department = department;
+            }
+
+            work() {
+                return this.name + " is working in " + this.department + " department.";
+            }
+        }
+
+        // Child Class
+        class Manager extends Employee {
+            constructor(name, department) {
+                super(name, department);
+            }
+
+            // Method Overriding
+            work() {
+                return this.name + " is managing the " + this.department + " department.";
+            }
+        }
+
+        // Creating Objects
+        let employee1 = new Employee("Rahul", "IT");
+        let manager1 = new Manager("Priya", "HR");
+
+        // Runtime Polymorphism
+        let staff = [employee1, manager1];
+
+        let output = "";
+
+        staff.forEach(person => {
+            output += person.work() + "<br>";
+        });
+
+        document.getElementById("result").innerHTML = output;
+
+    </script>
+
+</body>
+</html>
