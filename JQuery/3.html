@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q3 - Interactive FAQ</title>
+
+    <style>
+        .question {
+            cursor: pointer;
+            padding: 10px;
+            border: 1px solid black;
+            margin: 5px;
+        }
+
+        .question:hover {
+            color: blue;
+        }
+
+        .answer {
+            display: none;
+            padding: 10px;
+        }
+
+        .highlight {
+            background-color: lightyellow;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Q3 – Interactive FAQ</h2>
+
+    <div class="faq">
+
+        <h3 class="question">1. What is JavaScript?</h3>
+        <div class="answer">
+            <p>JavaScript is a programming language used to make websites interactive.</p>
+            <input type="text" placeholder="Enter your answer">
+        </div>
+
+        <h3 class="question">2. What is HTML?</h3>
+        <div class="answer">
+            <p>HTML is used to create the structure of web pages.</p>
+            <input type="text" placeholder="Enter your answer">
+        </div>
+
+        <h3 class="question">3. What is CSS?</h3>
+        <div class="answer">
+            <p>CSS is used to style and design web pages.</p>
+            <input type="text" placeholder="Enter your answer">
+        </div>
+
+    </div>
+
+    <script>
+
+        let questions = document.querySelectorAll(".question");
+
+        questions.forEach(function(question) {
+
+            let answer = question.nextElementSibling;
+
+            // Click to show or hide answer
+            question.addEventListener("click", function() {
+
+                if (answer.style.display === "block") {
+                    answer.style.display = "none";
+                }
+                else {
+                    answer.style.display = "block";
+                }
+
+            });
+
+            // Double click to hide all answers
+            question.addEventListener("dblclick", function() {
+
+                document.querySelectorAll(".answer").forEach(function(ans) {
+                    ans.style.display = "none";
+                });
+
+            });
+
+            // Focus on input to highlight question
+            let input = answer.querySelector("input");
+
+            input.addEventListener("focus", function() {
+                question.classList.add("highlight");
+            });
+
+            // Blur to reset question background
+            input.addEventListener("blur", function() {
+                question.classList.remove("highlight");
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q5 - Team Members Directory</title>
+
+    <style>
+        .department {
+            border: 1px solid black;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        .employee {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid gray;
+        }
+
+        .highlight {
+            background-color: lightyellow;
+        }
+
+        .report {
+            background-color: lightgreen;
+        }
+
+        .contact {
+            display: none;
+        }
+
+        .department-highlight {
+            background-color: lightblue;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Q5 – Team Members Directory</h2>
+
+    <button id="random">Select Random Employee</button>
+    <button id="collapse">Collapse Team</button>
+    <button id="expand">Expand Team</button>
+
+    <div id="team">
+
+        <div class="department">
+
+            <h3>IT Department</h3>
+
+            <div class="employee manager">
+                <h4>Rahul - Manager</h4>
+                <p class="contact">Email: rahul@gmail.com | Phone: 9876543210</p>
+            </div>
+
+            <div class="employee">
+                <h4>Priya - Developer</h4>
+                <p class="contact">Email: priya@gmail.com | Phone: 9876543211</p>
+            </div>
+
+            <div class="employee">
+                <h4>Aman - Tester</h4>
+                <p class="contact">Email: aman@gmail.com | Phone: 9876543212</p>
+            </div>
+
+        </div>
+
+        <div class="department">
+
+            <h3>HR Department</h3>
+
+            <div class="employee manager">
+                <h4>Neha - Manager</h4>
+                <p class="contact">Email: neha@gmail.com | Phone: 9876543213</p>
+            </div>
+
+            <div class="employee">
+                <h4>Riya - HR Executive</h4>
+                <p class="contact">Email: riya@gmail.com | Phone: 9876543214</p>
+            </div>
+
+            <div class="employee">
+                <h4>Arjun - Recruiter</h4>
+                <p class="contact">Email: arjun@gmail.com | Phone: 9876543215</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // 1. Click manager to highlight direct reports
+        $(".manager").click(function() {
+
+            $(this).siblings(".employee").toggleClass("report");
+
+        });
+
+
+        // 2. Hover employee to show contact information using next()
+        $(".employee").hover(
+
+            function() {
+                $(this).next(".contact").show();
+            },
+
+            function() {
+                $(this).next(".contact").hide();
+            }
+
+        );
+
+
+        // 3. Click department to change background using children()
+        $(".department h3").click(function() {
+
+            $(this).parent().children(".employee")
+                .toggleClass("department-highlight");
+
+        });
+
+
+        // 4. Select random employee and highlight siblings
+        $("#random").click(function() {
+
+            $(".employee").removeClass("highlight");
+
+            let employees = $(".employee");
+
+            let randomIndex = Math.floor(Math.random() * employees.length);
+
+            let selected = employees.eq(randomIndex);
+
+            selected.parent().children(".employee")
+                .addClass("highlight");
+
+        });
+
+
+        // 5. Collapse team using parent() and find()
+        $("#collapse").click(function() {
+
+            $("#team").parent().find(".department").hide();
+
+        });
+
+
+        // Expand team using parent() and find()
+        $("#expand").click(function() {
+
+            $("#team").parent().find(".department").show();
+
+        });
+
+    </script>
+
+</body>
+</html>

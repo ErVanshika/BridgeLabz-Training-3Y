@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q2 - Product Highlight</title>
+
+    <style>
+        .product {
+            border: 1px solid black;
+            padding: 15px;
+            margin: 10px;
+            width: 200px;
+        }
+
+        .highlight {
+            background-color: lightyellow;
+        }
+
+        .selected {
+            color: red;
+            font-size: 25px;
+        }
+
+        .product[data-discount] {
+            border: 2px solid green;
+            background-color: lightgreen;
+        }
+
+        .details {
+            display: none;
+        }
+
+        .product:hover .details {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Q2 – Product Highlight</h2>
+
+    <div class="product" data-stock="available" data-discount="20%">
+        <h3>Laptop</h3>
+        <p>Price: ₹50000</p>
+        <p class="details">RAM: 8GB, Storage: 512GB SSD</p>
+        <span class="favorite">♡</span>
+    </div>
+
+    <div class="product" data-stock="out">
+        <h3>Mobile</h3>
+        <p>Price: ₹20000</p>
+        <p class="details">RAM: 6GB, Storage: 128GB</p>
+        <span class="favorite">♡</span>
+    </div>
+
+    <div class="product" data-stock="available" data-discount="10%">
+        <h3>Headphones</h3>
+        <p>Price: ₹2000</p>
+        <p class="details">Wireless, Noise Cancellation</p>
+        <span class="favorite">♡</span>
+    </div>
+
+    <script>
+
+        let products = document.querySelectorAll(".product");
+
+        products.forEach(function(product) {
+
+            // Highlight product on click
+            product.addEventListener("click", function() {
+
+                product.classList.toggle("highlight");
+
+                // Check if product is out of stock
+                if (product.dataset.stock === "out") {
+                    alert("Sorry! This product is out of stock.");
+                }
+
+            });
+
+            // Favorite icon toggle
+            let favorite = product.querySelector(".favorite");
+
+            favorite.addEventListener("click", function(event) {
+
+                event.stopPropagation();
+
+                favorite.classList.toggle("selected");
+
+                if (favorite.classList.contains("selected")) {
+                    favorite.innerText = "♥";
+                }
+                else {
+                    favorite.innerText = "♡";
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
