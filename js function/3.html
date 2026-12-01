@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arrow Function and This Keyword</title>
+</head>
+<body>
+
+    <h2>Q3. Arrow Function vs Normal Function</h2>
+
+    <script>
+
+        // Using Arrow Function
+        let user = {
+            name: "Vanshika",
+
+            showName: () => {
+                console.log("Arrow Function:", this.name);
+            }
+        };
+
+        user.showName();
+
+        // Using Normal Function
+        let user2 = {
+            name: "Vanshika",
+
+            showName: function() {
+                console.log("Normal Function:", this.name);
+            }
+        };
+
+        user2.showName();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Operation</title>
+</head>
+<body>
+
+    <h2>Q2. Apply Operation Using Callback Function</h2>
+
+    <script>
+
+        function applyOperation(numbers, operation) {
+            let result = [];
+
+            for (let num of numbers) {
+                result.push(operation(num));
+            }
+
+            return result;
+        }
+
+        // Double each number
+        function double(num) {
+            return num * 2;
+        }
+
+        // Square each number
+        function square(num) {
+            return num * num;
+        }
+
+        let numbers = [1, 2, 3, 4];
+
+        let doubleResult = applyOperation(numbers, double);
+        console.log("Doubled Numbers:", doubleResult);
+
+        let squareResult = applyOperation(numbers, square);
+        console.log("Squared Numbers:", squareResult);
+
+    </script>
+
+</body>
+</html>

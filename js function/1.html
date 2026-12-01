@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Callback Function</title>
+</head>
+<body>
+
+    <h2>Q1. Callback Function – Greet User</h2>
+
+    <script>
+        function showEndMessage() {
+            console.log("Welcome to the course!");
+        }
+
+        function greetUser(name, callback) {
+            console.log("Hello " + name);
+
+            callback();
+        }
+
+        greetUser("Vanshika", showEndMessage);
+
+    </script>
+
+</body>
+</html>

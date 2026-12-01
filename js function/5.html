@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Constructor Inheritance</title>
+</head>
+<body>
+
+    <h2>Q5. Constructor Inheritance and Prototype Chain</h2>
+
+    <script>
+
+        // Parent Constructor
+        function Person(name) {
+            this.name = name;
+        }
+
+        // Parent Prototype Method
+        Person.prototype.showName = function() {
+            console.log("Name: " + this.name);
+        };
+
+        // Child Constructor
+        function Student(name, branch) {
+            Person.call(this, name);
+            this.branch = branch;
+        }
+
+        // Inheriting Person Prototype
+        Student.prototype = Object.create(Person.prototype);
+
+        Student.prototype.constructor = Student;
+
+        // Child Prototype Method
+        Student.prototype.showBranch = function() {
+            console.log("Branch: " + this.branch);
+        };
+
+        // Creating Student Object
+        let student1 = new Student("Vanshika", "Computer Science");
+
+        // Calling Both Methods
+        student1.showName();
+        student1.showBranch();
+
+        // Demonstrating Prototype Chain
+        console.log(student1 instanceof Student);
+        console.log(student1 instanceof Person);
+
+    </script>
+
+</body>
+</html>
