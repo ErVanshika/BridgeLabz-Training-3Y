@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management System</title>
+</head>
+<body>
+
+    <h2>Q 3: Library Management System (Classes + Objects)</h2>
+
+    <script>
+        class Book {
+            constructor(title, author, ISBN, isIssued = false) {
+                this.title = title;
+                this.author = author;
+                this.ISBN = ISBN;
+                this.isIssued = isIssued;
+            }
+
+            issueBook() {
+                if (this.isIssued) {
+                    console.log(this.title + " is already issued.");
+                } else {
+                    this.isIssued = true;
+                    console.log(this.title + " issued successfully.");
+                }
+            }
+
+            returnBook() {
+                if (this.isIssued) {
+                    this.isIssued = false;
+                    console.log(this.title + " returned successfully.");
+                } else {
+                    console.log(this.title + " was not issued.");
+                }
+            }
+        }
+
+        let books = [
+            new Book("Java Programming", "James Gosling", "101"),
+            new Book("Python Basics", "Guido van Rossum", "102"),
+            new Book("JavaScript Guide", "Brendan Eich", "103"),
+            new Book("Data Structures", "Mark Allen", "104")
+        ];
+
+        function displayAvailableBooks() {
+            console.log("Available Books:");
+
+            let availableBooks = books.filter(book => !book.isIssued);
+
+            if (availableBooks.length === 0) {
+                console.log("No books available.");
+            } else {
+                availableBooks.forEach(book => {
+                    console.log("Title: " + book.title);
+                    console.log("Author: " + book.author);
+                    console.log("ISBN: " + book.ISBN);
+                    console.log("------------------");
+                });
+            }
+        }
+
+        function issueBookByISBN(isbn) {
+            let book = books.find(book => book.ISBN === isbn);
+
+            if (book) {
+                book.issueBook();
+            } else {
+                console.log("Book not found!");
+            }
+        }
+
+        function returnBookByISBN(isbn) {
+            let book = books.find(book => book.ISBN === isbn);
+
+            if (book) {
+                book.returnBook();
+            } else {
+                console.log("Book not found!");
+            }
+        }
+
+        function menu() {
+            let choice;
+
+            do {
+                choice = prompt(
+                    "Library Management System\n" +
+                    "1. Display Available Books\n" +
+                    "2. Issue Book\n" +
+                    "3. Return Book\n" +
+                    "4. Exit\n" +
+                    "Enter your choice:"
+                );
+
+                switch (choice) {
+                    case "1":
+                        displayAvailableBooks();
+                        break;
+
+                    case "2":
+                        let issueISBN = prompt("Enter ISBN to issue:");
+                        issueBookByISBN(issueISBN);
+                        break;
+
+                    case "3":
+                        let returnISBN = prompt("Enter ISBN to return:");
+                        returnBookByISBN(returnISBN);
+                        break;
+
+                    case "4":
+                        alert("Exiting Library Management System.");
+                        break;
+
+                    default:
+                        alert("Invalid choice!");
+                }
+
+            } while (choice !== "4");
+        }
+
+        menu();
+    </script>
+
+</body>
+</html>

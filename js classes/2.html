@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Form Validator</title>
+</head>
+<body>
+
+    <h2>Q 2: Student Form Validator (Forms + RegExp)</h2>
+
+    <form id="studentForm">
+        Name:
+        <input type="text" id="name">
+        <span id="nameError" style="color:red"></span>
+        <br><br>
+
+        Email:
+        <input type="text" id="email">
+        <span id="emailError" style="color:red"></span>
+        <br><br>
+
+        Phone:
+        <input type="text" id="phone">
+        <span id="phoneError" style="color:red"></span>
+        <br><br>
+
+        Password:
+        <input type="password" id="password">
+        <span id="passwordError" style="color:red"></span>
+        <br><br>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <script>
+        let form = document.getElementById("studentForm");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let password = document.getElementById("password").value;
+
+            let namePattern = /^[A-Za-z]+$/;
+            let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            let phonePattern = /^[0-9]{10}$/;
+            let passwordPattern = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*(),.?":{}|<>]).+$/;
+
+            function validate(id, errorId, value, pattern, message) {
+                let input = document.getElementById(id);
+                let error = document.getElementById(errorId);
+
+                if (pattern.test(value)) {
+                    input.style.border = "2px solid green";
+                    error.innerHTML = "";
+                    return true;
+                } else {
+                    input.style.border = "2px solid red";
+                    error.innerHTML = message;
+                    return false;
+                }
+            }
+
+            let validName = validate("name", "nameError", name, namePattern, "Enter alphabets only");
+            let validEmail = validate("email", "emailError", email, emailPattern, "Enter a valid email");
+            let validPhone = validate("phone", "phoneError", phone, phonePattern, "Enter exactly 10 digits");
+            let validPassword = validate("password", "passwordError", password, passwordPattern, "Include 1 uppercase, 1 number and 1 special character");
+
+            if (validName && validEmail && validPhone && validPassword) {
+                alert("Student Registration Successful!");
+                form.reset();
+
+                document.querySelectorAll("input").forEach(function(input) {
+                    input.style.border = "";
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

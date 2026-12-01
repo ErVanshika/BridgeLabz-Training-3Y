@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Ticket Booking</title>
+</head>
+<body>
+
+    <h2>Q 5: Movie Ticket Booking (Objects + RegExp)</h2>
+
+    <form id="bookingForm">
+        Name:
+        <input type="text" id="name">
+        <span id="nameError" style="color:red"></span>
+        <br><br>
+
+        Email:
+        <input type="text" id="email">
+        <span id="emailError" style="color:red"></span>
+        <br><br>
+
+        Seats:
+        <input type="number" id="seats">
+        <span id="seatsError" style="color:red"></span>
+        <br><br>
+
+        <button type="submit">Book Ticket</button>
+    </form>
+
+    <h3 id="ticketHeading"></h3>
+    <p id="ticketDetails"></p>
+
+    <script>
+        let form = document.getElementById("bookingForm");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let seats = Number(document.getElementById("seats").value);
+
+            let namePattern = /^[A-Za-z ]+$/;
+            let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            let valid = true;
+
+            if (namePattern.test(name)) {
+                document.getElementById("name").style.border = "2px solid green";
+                document.getElementById("nameError").innerHTML = "";
+            } else {
+                document.getElementById("name").style.border = "2px solid red";
+                document.getElementById("nameError").innerHTML = " Enter alphabets only";
+                valid = false;
+            }
+
+            if (emailPattern.test(email)) {
+                document.getElementById("email").style.border = "2px solid green";
+                document.getElementById("emailError").innerHTML = "";
+            } else {
+                document.getElementById("email").style.border = "2px solid red";
+                document.getElementById("emailError").innerHTML = " Enter a valid email";
+                valid = false;
+            }
+
+            if (Number.isInteger(seats) && seats >= 1 && seats <= 10) {
+                document.getElementById("seats").style.border = "2px solid green";
+                document.getElementById("seatsError").innerHTML = "";
+            } else {
+                document.getElementById("seats").style.border = "2px solid red";
+                document.getElementById("seatsError").innerHTML = " Select 1 to 10 seats";
+                valid = false;
+            }
+
+            if (valid) {
+                let booking = {
+                    name: name,
+                    email: email,
+                    seats: seats
+                };
+
+                document.getElementById("ticketHeading").innerHTML = "Booking Successful!";
+
+                document.getElementById("ticketDetails").innerHTML =
+                    "Name: " + booking.name + "<br>" +
+                    "Email: " + booking.email + "<br>" +
+                    "Seats: " + booking.seats;
+
+                console.log(booking);
+                alert("Movie Ticket Booked Successfully!");
+            } else {
+                document.getElementById("ticketHeading").innerHTML = "";
+                document.getElementById("ticketDetails").innerHTML = "";
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce Product Manager</title>
+</head>
+<body>
+    <h2>Q1. E-Commerce Product Manager</h2>
+
+    <script>
+        class Product {
+            constructor(id, name, price, category) {
+                this.id = id;
+                this.name = name;
+                this.price = price;
+                this.category = category;
+            }
+
+            applyDiscount() {
+                this.price = this.price - (this.price * 10 / 100);
+            }
+
+            displayDetails() {
+                return `ID: ${this.id}, Name: ${this.name}, Price: ₹${this.price}, Category: ${this.category}`;
+            }
+        }
+
+        let products = [
+            new Product(1, "Laptop", 50000, "Electronics"),
+            new Product(2, "Mouse", 800, "Accessories"),
+            new Product(3, "Mobile", 20000, "Electronics"),
+            new Product(4, "Keyboard", 1200, "Accessories")
+        ];
+
+        console.log("All Products:");
+
+        products.forEach(product => {
+            console.log(product.displayDetails());
+        });
+
+        console.log("Applying 10% Discount:");
+
+        products.forEach(product => {
+            product.applyDiscount();
+            console.log(product.displayDetails());
+        });
+
+        console.log("Products with Price Greater than 1000:");
+
+        let filteredProducts = products.filter(product => product.price > 1000);
+
+        filteredProducts.forEach(product => {
+            console.log(product.displayDetails());
+        });
+    </script>
+</body>
+</html>
