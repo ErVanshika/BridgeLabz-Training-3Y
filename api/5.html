@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q5 - College Timetable Viewer</title>
+</head>
+<body>
+
+    <h2>Q5. College Timetable Viewer (Fetch + Dynamic Rendering)</h2>
+
+    <label>Select Day:</label>
+
+    <select id="day">
+        <option value="Monday">Monday</option>
+        <option value="Tuesday">Tuesday</option>
+        <option value="Wednesday">Wednesday</option>
+        <option value="Thursday">Thursday</option>
+        <option value="Friday">Friday</option>
+        <option value="Saturday">Saturday</option>
+    </select>
+
+    <div id="timetable"></div>
+
+    <script>
+
+        let day = document.getElementById("day");
+        let timetable = document.getElementById("timetable");
+
+        // Function to fetch timetable
+        function loadTimetable(selectedDay) {
+
+            timetable.innerHTML = "Loading...";
+
+            fetch("http://localhost:3000/timetable?day=" + selectedDay)
+
+                .then(function(response) {
+                    if (!response.ok) {
+                        throw new Error("Failed to fetch timetable");
+                    }
+                    return response.json();
+                })
+
+                .then(function(data) {
+
+                    timetable.innerHTML = "";
+
+                    if (data.length === 0) {
+                        timetable.innerHTML = "<p>No classes today.</p>";
+                    }
+                    else {
+
+                        data.forEach(function(item) {
+
+                            let div = document.createElement("div");
+
+                            div.innerHTML = `
+                                <h3>${item.subject}</h3>
+                                <p>Faculty: ${item.faculty}</p>
+                                <p>Time: ${item.time}</p>
+                                <hr>
+                            `;
+
+                            timetable.appendChild(div);
+
+                        });
+
+                    }
+
+                })
+
+                .catch(function(error) {
+                    timetable.innerHTML = "<p>Error loading timetable.</p>";
+                    console.log(error);
+                });
+
+        }
+
+        // Load timetable when day changes
+        day.addEventListener("change", function() {
+            loadTimetable(day.value);
+        });
+
+        // Load Monday timetable initially
+        loadTimetable(day.value);
+
+    </script>
+
+</body>
+</html>
+

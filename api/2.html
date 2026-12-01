@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q2 - Employee Status Dashboard</title>
+</head>
+<body>
+
+    <h2>Q2. Employee Status Dashboard (XMLHttpRequest + PATCH)</h2>
+
+    <div id="employees"></div>
+
+    <p id="error" style="color:red;"></p>
+
+    <script>
+
+        let container = document.getElementById("employees");
+
+        // Fetch all employees
+        let xhr = new XMLHttpRequest();
+
+        xhr.open("GET", "http://localhost:3000/employees", true);
+
+        xhr.onload = function() {
+
+            if (xhr.status === 200) {
+
+                let employees = JSON.parse(xhr.responseText);
+
+                employees.forEach(function(emp) {
+
+                    let row = document.createElement("div");
+
+                    row.id = "employee-" + emp.id;
+
+                    row.innerHTML = `
+                        <h3>${emp.name}</h3>
+                        <p>Status: <span id="status-${emp.id}">${emp.status}</span></p>
+                        <button id="btn-${emp.id}">Toggle Status</button>
+                        <hr>
+                    `;
+
+                    container.appendChild(row);
+
+                    document.getElementById("btn-" + emp.id)
+                        .addEventListener("click", function() {
+                            toggleStatus(emp);
+                        });
+
+                });
+
+            }
+
+        };
+
+        xhr.send();
+
+
+        // Toggle employee status
+        function toggleStatus(emp) {
+
+            let oldStatus = emp.status;
+
+            let newStatus = oldStatus === "active" ? "inactive" : "active";
+
+            // Update UI immediately
+            emp.status = newStatus;
+
+            document.getElementById("status-" + emp.id).innerText = newStatus;
+
+            document.getElementById("error").innerText = "";
+
+            let xhr = new XMLHttpRequest();
+
+            xhr.open("PATCH", "http://localhost:3000/employees/" + emp.id, true);
+
+            xhr.setRequestHeader("Content-Type", "application/json");
+
+            xhr.onload = function() {
+
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    console.log("Status updated successfully");
+                }
+                else {
+                    // Revert UI if request fails
+                    emp.status = oldStatus;
+
+                    document.getElementById("status-" + emp.id).innerText = oldStatus;
+
+                    document.getElementById("error").innerText =
+                        "Error updating employee status!";
+                }
+
+            };
+
+            xhr.onerror = function() {
+
+                // Revert UI
+                emp.status = oldStatus;
+
+                document.getElementById("status-" + emp.id).innerText = oldStatus;
+
+                document.getElementById("error").innerText =
+                    "Network error! Please try again.";
+
+            };
+
+            xhr.send(JSON.stringify({
+                status: newStatus
+            }));
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q4 - Multi-API Dashboard</title>
+</head>
+<body>
+
+    <h2>Q4. Multi-API Dashboard (Fetch + Promise.all)</h2>
+
+    <div id="dashboard">
+        <p id="users">Loading users...</p>
+        <p id="orders">Loading orders...</p>
+        <p id="products">Loading products...</p>
+    </div>
+
+    <p id="warning" style="color:red;"></p>
+
+    <script>
+
+        // Fetch all three APIs simultaneously
+        Promise.all([
+            fetch("http://localhost:3000/users").then(res => {
+                if (!res.ok) throw new Error("Users API failed");
+                return res.json();
+            }),
+
+            fetch("http://localhost:3000/orders").then(res => {
+                if (!res.ok) throw new Error("Orders API failed");
+                return res.json();
+            }),
+
+            fetch("http://localhost:3000/products").then(res => {
+                if (!res.ok) throw new Error("Products API failed");
+                return res.json();
+            })
+
+        ])
+
+        .then(function(data) {
+
+            let users = data[0];
+            let orders = data[1];
+            let products = data[2];
+
+            document.getElementById("users").innerText =
+                "Total Users: " + users.length;
+
+            document.getElementById("orders").innerText =
+                "Total Orders: " + orders.length;
+
+            document.getElementById("products").innerText =
+                "Total Products: " + products.length;
+
+        })
+
+        .catch(function(error) {
+
+            document.getElementById("warning").innerText =
+                "Some data could not be loaded.";
+
+            console.log(error);
+
+        });
+
+    </script>
+
+</body>
+</html>
