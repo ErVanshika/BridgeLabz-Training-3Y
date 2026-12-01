@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Gallery</title>
+</head>
+<body>
+
+    <h2>Q5. Image Gallery with Modal Preview</h2>
+
+    <div id="gallery">
+        <img src="https://picsum.photos/id/1015/200/150" width="150">
+        <img src="https://picsum.photos/id/1016/200/150" width="150">
+        <img src="https://picsum.photos/id/1018/200/150" width="150">
+        <img src="https://picsum.photos/id/1020/200/150" width="150">
+        <img src="https://picsum.photos/id/1024/200/150" width="150">
+        <img src="https://picsum.photos/id/1035/200/150" width="150">
+    </div>
+
+    <div id="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.8); justify-content:center; align-items:center;">
+
+        <div id="modalContent" style="background:white; padding:20px;">
+            <span id="closeBtn" style="cursor:pointer; float:right;">X</span>
+            <br>
+            <img id="previewImage" src="" width="500">
+        </div>
+
+    </div>
+
+    <script>
+
+        let gallery = document.getElementById("gallery");
+        let modal = document.getElementById("modal");
+        let modalContent = document.getElementById("modalContent");
+        let previewImage = document.getElementById("previewImage");
+        let closeBtn = document.getElementById("closeBtn");
+
+        // Open Modal
+        gallery.addEventListener("click", function(event) {
+
+            if (event.target.tagName === "IMG") {
+
+                previewImage.src = event.target.src.replace("/200/150", "/800/600");
+
+                modal.style.display = "flex";
+            }
+
+        });
+
+        // Prevent Modal from Closing when Clicking Inside
+        modalContent.addEventListener("click", function(event) {
+            event.stopPropagation();
+        });
+
+        // Close Modal when Clicking Outside
+        modal.addEventListener("click", function() {
+            modal.style.display = "none";
+        });
+
+        // Close Button
+        closeBtn.addEventListener("click", function() {
+            modal.style.display = "none";
+        });
+
+    </script>
+
+</body>
+</html>

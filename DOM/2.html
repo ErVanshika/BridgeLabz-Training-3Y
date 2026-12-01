@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Character Counter</title>
+</head>
+<body>
+
+    <h2>Q2. Live Character Counter with Warning Behavior</h2>
+
+    <textarea id="message" placeholder="Enter your text..." rows="5" cols="40"></textarea>
+
+    <p id="counter">Remaining Characters: 100</p>
+
+    <button id="resetBtn">Reset</button>
+
+    <script>
+        let message = document.getElementById("message");
+        let counter = document.getElementById("counter");
+        let resetBtn = document.getElementById("resetBtn");
+
+        let maxLength = 100;
+
+        // Update Character Counter
+        message.addEventListener("input", function () {
+            let remaining = maxLength - message.value.length;
+
+            counter.textContent = "Remaining Characters: " + remaining;
+
+            if (remaining <= 20 && remaining > 0) {
+                counter.style.color = "yellow";
+            }
+            else if (remaining === 0) {
+                counter.style.color = "red";
+            }
+            else {
+                counter.style.color = "black";
+            }
+        });
+
+        // Prevent typing after 100 characters
+        message.addEventListener("keydown", function (event) {
+            if (message.value.length >= maxLength) {
+                if (event.key.length === 1) {
+                    event.preventDefault();
+                }
+            }
+        });
+
+        // Reset Button
+        resetBtn.addEventListener("click", function () {
+            message.value = "";
+            counter.textContent = "Remaining Characters: 100";
+            counter.style.color = "black";
+        });
+
+    </script>
+
+</body>
+</html>

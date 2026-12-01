@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multi-Step Form</title>
+</head>
+<body>
+
+    <h2>Q3. Multi-Step Form with Next/Back & Validation</h2>
+
+    <div id="step1">
+        <h3>Step 1: Enter Name</h3>
+        <input type="text" id="name" placeholder="Enter your name">
+        <br><br>
+        <button onclick="nextStep(2)">Next</button>
+    </div>
+
+    <div id="step2" style="display:none;">
+        <h3>Step 2: Enter Email</h3>
+        <input type="email" id="email" placeholder="Enter your email">
+        <br><br>
+        <button onclick="backStep(1)">Back</button>
+        <button onclick="nextStep(3)">Next</button>
+    </div>
+
+    <div id="step3" style="display:none;">
+        <h3>Step 3: Enter Password</h3>
+        <input type="password" id="password" placeholder="Enter your password">
+        <br><br>
+        <button onclick="backStep(2)">Back</button>
+        <button onclick="showSummary()">Submit</button>
+    </div>
+
+    <div id="summary" style="display:none;">
+        <h3>Form Submitted Successfully!</h3>
+        <p id="result"></p>
+    </div>
+
+    <script>
+
+        function nextStep(step) {
+            if (step === 2) {
+                let name = document.getElementById("name").value.trim();
+
+                if (name === "") {
+                    alert("Please enter your name");
+                    return;
+                }
+            }
+
+            if (step === 3) {
+                let email = document.getElementById("email").value.trim();
+
+                let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!emailPattern.test(email)) {
+                    alert("Please enter a valid email");
+                    return;
+                }
+            }
+
+            document.getElementById("step" + (step - 1)).style.display = "none";
+            document.getElementById("step" + step).style.display = "block";
+        }
+
+        function backStep(step) {
+            document.getElementById("step" + (step + 1)).style.display = "none";
+            document.getElementById("step" + step).style.display = "block";
+        }
+
+        function showSummary() {
+            let password = document.getElementById("password").value;
+
+            if (password.length < 6) {
+                alert("Password must contain at least 6 characters");
+                return;
+            }
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+
+            document.getElementById("step3").style.display = "none";
+            document.getElementById("summary").style.display = "block";
+
+            document.getElementById("result").innerHTML =
+                "Name: " + name + "<br>" +
+                "Email: " + email + "<br>" +
+                "Password: " + "*".repeat(password.length);
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Theme Switcher</title>
+</head>
+<body data-theme="light">
+
+    <h2>Q4. Theme Switcher Using Attribute Manipulation</h2>
+
+    <h3>Welcome to Theme Switcher</h3>
+    <p>Click a button to change the theme.</p>
+
+    <button onclick="changeTheme('light')">Light</button>
+    <button onclick="changeTheme('dark')">Dark</button>
+    <button onclick="changeTheme('blue')">Blue</button>
+
+    <script>
+
+        function changeTheme(theme) {
+
+            document.body.setAttribute("class", theme);
+
+            document.body.setAttribute("data-theme", theme);
+
+            if (theme === "light") {
+                document.body.setAttribute("style",
+                    "background-color: white; color: black; padding: 20px;");
+            }
+
+            else if (theme === "dark") {
+                document.body.setAttribute("style",
+                    "background-color: black; color: white; padding: 20px;");
+            }
+
+            else if (theme === "blue") {
+                document.body.setAttribute("style",
+                    "background-color: lightblue; color: darkblue; padding: 20px;");
+            }
+
+            console.log("Current Theme:", document.body.getAttribute("data-theme"));
+        }
+
+    </script>
+
+</body>
+</html>
